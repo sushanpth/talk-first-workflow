@@ -4,7 +4,7 @@ A Claude Code plugin for talk-first AI development. You talk with the main sessi
 
 By default the plugin only manages project memory. Type `/talk-first-workflow:talk-first` to turn on the full talk-first workflow for that session.
 
-**Status:** early (0.x), so expect changes between versions. Works on macOS and Linux. Windows is not supported.
+**Status:** young, so expect changes between versions. Works on macOS and Linux. Windows is not supported.
 
 ## Install
 

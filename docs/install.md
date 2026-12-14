@@ -41,7 +41,7 @@ Run `/plugin marketplace update talk-first-workflow`, then `/plugin update talk-
 
 Run `/plugin disable talk-first-workflow`, or disable it for one project in that project's settings.
 
-Once enabled, the plugin applies to every session. To use it in some repos only, disable it globally and enable it in those projects.
+Once enabled, the plugin manages memory in every session. The talk-first workflow stays off until you [turn it on](workflow.md#turning-it-on) in a session. To keep the plugin out of some repos entirely, disable it globally and enable it only in the repos you want.
 
 ## Uninstall
 
