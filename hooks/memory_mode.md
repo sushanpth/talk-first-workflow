@@ -1,6 +1,6 @@
 # Project memory
 
-This plugin keeps notes about this project between sessions. Load the skills named below with the Skill tool when you reach that step.
+This plugin keeps notes about this project between sessions. These steps apply whether or not the talk-first workflow is on. Load the skills named below with the Skill tool when you reach that step.
 
 1. **Memory setup.** If the session context says memory is not set up for this project, load `talk-first-workflow:memory-setup` first and follow it.
 2. **Check memory before answering about the project.** The index is already in your context. Open the notes that matter, and run the memory tool's `search` when the index isn't enough. When a note has a `**Where:**` commit, read that commit's diff (`git show`) before reading whole files.
