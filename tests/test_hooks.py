@@ -81,8 +81,8 @@ class TestMemoryGate:
 
 
 class TestSessionStart:
-    def context(self, cwd, env):
-        result = run_hook("session_start.py", {"cwd": str(cwd), "source": "startup"}, hook_env(env))
+    def context(self, cwd, env, source="startup"):
+        result = run_hook("session_start.py", {"cwd": str(cwd), "source": source}, hook_env(env))
         assert result.returncode == 0
         output = json.loads(result.stdout)["hookSpecificOutput"]
         assert output["hookEventName"] == "SessionStart"
@@ -98,6 +98,12 @@ class TestSessionStart:
         text = self.context(repo, env)
         assert "Rule 1: talk, don't touch" not in text
         assert "/talk-first-workflow:talk-first" in text
+
+    def test_resume_and_compact_reload_workflow_if_it_was_on(self, repo, env):
+        for source in ("resume", "compact"):
+            text = self.context(repo, env, source)
+            assert "turned it on earlier in this session" in text
+            assert "reload that skill now" in text
 
     def test_has_no_hub_line(self, repo, env):
         text = self.context(repo, env)
