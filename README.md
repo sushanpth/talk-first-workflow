@@ -2,6 +2,8 @@
 
 A Claude Code plugin for talk-first AI development. You talk with the main session, and it only talks back. When you agree on a plan and say start, sub-agents build the change in their own git worktrees, expert reviewers check it, and you decide what happens to it. The point is that nothing gets built before you and the agent agree on what to build, and nothing lands without review and your say.
 
+By default the plugin only manages project memory. Type `/talk-first-workflow:talk-first` to turn on the full talk-first workflow for that session.
+
 **Status:** early (0.x), so expect changes between versions. Works on macOS and Linux. Windows is not supported.
 
 ## Install
@@ -15,7 +17,9 @@ Restart Claude Code after installing. The first session in each repo asks where 
 
 ## How it works
 
-You don't run commands or remember steps. The main session follows the workflow by itself and asks you only when a decision is yours.
+Every session gets project memory: the main session checks its notes before answering about the project and saves reviewed notes as it goes. The talk-first workflow below is off until you type `/talk-first-workflow:talk-first` or ask for talk-first; it then applies for the rest of that session.
+
+Once it is on, you don't run commands or remember steps. The main session follows the workflow by itself and asks you only when a decision is yours.
 
 1. **Talk.** You discuss the problem. The main session reads, searches and explains, but doesn't edit your files.
 2. **Plan.** When the talk turns into a change, it restates the task, settles open questions and shows a plan in plain English.
@@ -48,7 +52,7 @@ flowchart TB
     MemPy -- setup, search --> Memory
 ```
 
-- **Hooks** load the workflow and the project's memory status at session start, and block malformed memory notes before every file write.
+- **Hooks** load the memory instructions and the project's memory status at session start, and block malformed memory notes before every file write.
 - **Skills** hold each workflow step. The main session loads them when it needs them.
 - **Agents** do the building and reviewing, each as a separate Claude Code sub-agent.
 - **`scripts/memory.py`** handles memory setup, the note format check and search, using the Python standard library only. The main session writes the notes itself, after a memory reviewer checks each draft.
@@ -56,9 +60,9 @@ flowchart TB
 
 ## Features
 
-- **Talk-only main agent.** It reads, searches, explains and discusses, but doesn't edit project files unless you ask. [Workflow](docs/workflow.md)
-- **Per-project memory.** Claude Code's own memory system, moved to a folder per project, in the native note format. [Memory](docs/memory.md)
+- **Per-project memory.** On by default. Claude Code's own memory system, moved to a folder per project, in the native note format. [Memory](docs/memory.md)
 - **Memory write check.** A hook blocks malformed notes. [Memory](docs/memory.md#memory-write-check)
+- **Talk-only main agent.** Turned on per session with `/talk-first-workflow:talk-first`. It reads, searches, explains and discusses, but doesn't edit project files unless you ask. [Workflow](docs/workflow.md)
 - **Start gate.** Nothing is built until you choose to start, and the plan can be saved first. [Workflow](docs/workflow.md#start-gate-and-saved-briefs)
 - **Implementer.** An agent builds the change test first in its own git worktree and never pushes. [Workflow](docs/workflow.md#implementer)
 - **Parallel tracks.** Independent parts of a plan are built at the same time and merged by an integration step. [Workflow](docs/workflow.md#parallel-tracks)
