@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""SessionStart hook: injects the talk-first workflow and this project's memory status."""
+"""SessionStart hook: injects the default memory instructions and this project's memory status.
+
+The full talk-first workflow is off by default; the user turns it on per session with /talk-first-workflow:talk-first.
+"""
 import json
 import sys
 from pathlib import Path
@@ -7,12 +10,6 @@ from pathlib import Path
 PLUGIN_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PLUGIN_ROOT / "scripts"))
 import memory  # noqa: E402
-
-
-def skill_body(name: str) -> str:
-    text = (PLUGIN_ROOT / "skills" / name / "SKILL.md").read_text()
-    _, body = memory.parse_note(text)
-    return body.strip()
 
 
 def memory_line(info: dict) -> str:
@@ -50,7 +47,7 @@ def main() -> int:
 
     context = (
         "<talk-first-workflow>\n"
-        + skill_body("talk-first")
+        + (PLUGIN_ROOT / "hooks" / "memory_mode.md").read_text().strip()
         + f"\n\n## This session\n\n- Memory tool: `{tool}` (subcommands: status, init, check, search).\n"
         + f"- {status_line}\n"
         + "</talk-first-workflow>"
