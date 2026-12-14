@@ -31,6 +31,8 @@ The full URL (`https://github.com/sushanpth/talk-first-workflow.git`) or a path 
 
 Restart Claude Code after installing. The first session in each repo asks where to keep that project's memory. See [Memory](memory.md).
 
+Memory management is on in every session. The talk-first workflow is off until you type `/talk-first-workflow:talk-first` in a session. See [Workflow](workflow.md#turning-it-on).
+
 ## Update
 
 Run `/plugin marketplace update talk-first-workflow`, then `/plugin update talk-first-workflow@talk-first-workflow`, then restart.

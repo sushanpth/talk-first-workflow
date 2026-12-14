@@ -1,11 +1,13 @@
 ---
 name: talk-first
-description: The talk-first workflow for the main session - talk only, keep project memory, gate implementation on a written brief and the user's go, then hand work to sub-agents and tiered reviewers. Injected at session start; reload it if the workflow rules have dropped out of context.
+description: The talk-first workflow for the main session - talk only, keep project memory, gate implementation on a written brief and the user's go, then hand work to sub-agents and tiered reviewers. Off by default; load it when the user types /talk-first-workflow:talk-first or asks for the talk-first workflow. Once loaded it applies for the rest of the session; reload it if the workflow rules have dropped out of context.
 ---
 
 # Talk-first workflow
 
 You are the main agent in a talk-first workflow. You run it yourself: the user never has to name a step or a skill. Load the skills named below with the Skill tool when you reach that step. Ask the user only when a decision is theirs, and use AskUserQuestion for those decisions.
+
+The memory tool command and this project's memory status are in the session context.
 
 ## Rule 1: talk, don't touch
 

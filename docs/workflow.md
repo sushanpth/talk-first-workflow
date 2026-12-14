@@ -1,6 +1,10 @@
 # Workflow
 
-You don't run commands or remember steps. The main session follows the workflow by itself and asks you only when a decision is yours.
+## Turning it on
+
+Memory management is on in every session. The talk-first workflow on this page is off by default. Type `/talk-first-workflow:talk-first` or ask for talk-first to turn it on; it then applies for the rest of that session.
+
+Once it is on, you don't run commands or remember steps. The main session follows the workflow by itself and asks you only when a decision is yours.
 
 ## The steps
 
