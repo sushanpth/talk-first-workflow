@@ -1,7 +1,7 @@
 import json
 
 import memory
-from conftest import note, run_hook
+from conftest import ROOT, note, run_hook
 
 BAD = note(kind="project", body="A fact without a reason.\n")
 
@@ -143,3 +143,15 @@ class TestSessionStart:
         plain = env["tmp"] / "plain"
         plain.mkdir()
         assert "Do not ask" in self.context(plain, env)
+
+
+class TestMemoryStepsInOnePlace:
+    RECONCILE = ("trust neither blindly", "**As of:**")
+
+    def test_memory_mode_holds_the_memory_steps(self):
+        text = (ROOT / "hooks" / "memory_mode.md").read_text()
+        assert all(phrase in text for phrase in self.RECONCILE)
+
+    def test_talk_first_skill_does_not_repeat_them(self):
+        text = (ROOT / "skills" / "talk-first" / "SKILL.md").read_text()
+        assert not any(phrase in text for phrase in self.RECONCILE)
